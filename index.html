@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impulse Marketing Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: #ffffff; overflow-x: hidden; }
+        .bg-glow-1 { position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 0; }
+        .bg-glow-2 { position: absolute; bottom: 200px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 0; }
+
+        /* ======== NAVBAR ======== */
+        nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 60px; position: relative; z-index: 10; }
+
+        /* Logo Oficial - Mais nítido e fiel */
+        .logo { display: flex; align-items: center; gap: 14px; }
+        .logo-circle {
+            width: 54px; height: 54px;
+            background: #000;
+            border: 2.5px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            box-shadow: 0 0 20px rgba(212,175,55,0.15);
+        }
+        .logo-circle svg { width: 36px; height: 36px; }
+        .logo-text-wrap { display: flex; flex-direction: column; }
+        .logo-text-wrap .impulse {
+            font-weight: 800; font-size: 22px; letter-spacing: 4px;
+            color: #ffffff; line-height: 1;
+        }
+        .logo-text-wrap .subline {
+            display: flex; align-items: center; gap: 8px; margin-top: 3px;
+        }
+        .logo-text-wrap .subline .line {
+            width: 20px; height: 1.5px; background: #d4af37;
+        }
+        .logo-text-wrap .subline .marketing {
+            font-size: 9px; letter-spacing: 4px; color: #d4af37;
+            font-weight: 500; text-transform: uppercase;
+        }
+
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-links a { color: #aaaaaa; text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.3s; padding-bottom: 4px; }
+        .nav-links a:hover { color: #d4af37; }
+        .nav-links a.active { color: #d4af37; border-bottom: 2px solid #d4af37; }
+
+        /* Botão navbar com ícone */
+        .btn-primary { background: #d4af37; color: #0a0a0a; border: none; padding: 12px 24px; border-radius: 6px; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 8px; letter-spacing: 0.5px; transition: all 0.3s; }
+        .btn-primary:hover { background: #c4a030; transform: translateY(-1px); }
+        .btn-primary svg { width: 16px; height: 16px; }
+
+        /* Hero */
+        .hero { display: flex; padding: 60px; gap: 60px; align-items: center; position: relative; z-index: 5; max-width: 1400px; margin: 0 auto; }
+        .hero-left { flex: 1; max-width: 550px; }
+        .hero-left h1 { font-size: 56px; font-weight: 900; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
+        .hero-left h1 .white { color: #ffffff; }
+        .hero-left h1 .gold { color: #d4af37; }
+        .divider { width: 80px; height: 3px; background: #d4af37; margin-bottom: 24px; }
+        .hero-left p { color: #cccccc; font-size: 18px; line-height: 1.6; margin-bottom: 40px; max-width: 420px; }
+        .hero-left p .gold { color: #d4af37; }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+        /* Botões com ícones SVG */
+        .btn-gold { background: #d4af37; color: #0a0a0a; border: none; padding: 16px 28px; border-radius: 8px; font-weight: 700; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; letter-spacing: 0.5px; transition: all 0.3s; text-decoration: none; }
+        .btn-gold:hover { background: #c4a030; transform: translateY(-2px); }
+        .btn-gold svg { width: 18px; height: 18px; }
+
+        .btn-outline { background: transparent; color: #ffffff; border: 1px solid #444; padding: 16px 28px; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: all 0.3s; text-decoration: none; }
+        .btn-outline:hover { border-color: #d4af37; color: #d4af37; }
+        .btn-outline svg { width: 18px; height: 18px; }
+
+        .hero-right { flex: 1; position: relative; display: flex; justify-content: center; align-items: center; min-height: 500px; }
+
+        /* Floating badges */
+        .badge { position: absolute; background: #1a1a1a; border: 1px solid #333; border-radius: 50%; width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(0,0,0,0.5); z-index: 10; text-align: center; }
+        .badge-google { top: 20px; left: 20px; }
+        .badge-site { top: 40%; left: -20px; }
+        .badge-traffic { bottom: 80px; right: 0px; }
+        .badge-text { font-size: 7px; color: #d4af37; display: block; margin-top: 2px; }
+        .google-icon { width: 28px; height: 28px; background: #4285f4; border-radius: 50%; margin: 0 auto; position: relative; }
+        .google-icon .r1 { position: absolute; top: 6px; left: 6px; width: 8px; height: 8px; background: #ea4335; border-radius: 2px; }
+        .google-icon .y1 { position: absolute; top: 6px; right: 6px; width: 8px; height: 8px; background: #fbbc05; border-radius: 2px; }
+        .google-icon .g1 { position: absolute; bottom: 6px; left: 6px; width: 8px; height: 8px; background: #34a853; border-radius: 2px; }
+
+        /* Laptop */
+        .laptop { position: relative; width: 520px; max-width: 100%; }
+        .laptop-screen { background: #111; border: 2px solid #333; border-radius: 16px 16px 0 0; padding: 20px; box-shadow: 0 0 60px rgba(212,175,55,0.1); }
+        .laptop-base { background: #222; height: 16px; border-radius: 0 0 8px 8px; border: 2px solid #333; border-top: none; box-shadow: 0 10px 40px rgba(0,0,0,0.5); }
+        .laptop-trackpad { background: #333; height: 4px; border-radius: 0 0 4px 4px; margin: 0 auto; width: 80%; }
+
+        /* Dashboard */
+        .dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+        .dash-header span { color: #d4af37; font-size: 12px; font-weight: 600; }
+        .dash-google { width: 28px; height: 28px; background: #4285f4; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .dash-google-inner { width: 14px; height: 14px; position: relative; }
+        .dash-google-inner .r { position: absolute; top: 0; left: 0; width: 5px; height: 5px; background: #ea4335; border-radius: 1px; }
+        .dash-google-inner .y { position: absolute; top: 0; right: 0; width: 5px; height: 5px; background: #fbbc05; border-radius: 1px; }
+        .dash-google-inner .g { position: absolute; bottom: 0; left: 0; width: 5px; height: 5px; background: #34a853; border-radius: 1px; }
+        .metrics-row { display: flex; gap: 12px; margin-bottom: 16px; }
+        .metric-card { background: #1a1a1a; border-radius: 8px; padding: 12px; flex: 1; text-align: center; }
+        .metric-label { font-size: 9px; color: #888; margin-bottom: 4px; }
+        .metric-value { font-size: 16px; font-weight: 700; color: #fff; }
+        .metric-change { font-size: 9px; color: #34a853; }
+        .dash-bottom { display: flex; gap: 12px; }
+        .chart-area { flex: 2; background: #1a1a1a; border-radius: 8px; padding: 12px; }
+        .chart-title { font-size: 9px; color: #d4af37; margin-bottom: 8px; }
+        .chart-svg { width: 100%; height: 80px; }
+        .side-cards { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+        .side-card { background: #1a1a1a; border-radius: 8px; padding: 12px; text-align: center; }
+        .side-card .label { font-size: 9px; color: #888; margin-bottom: 4px; }
+        .side-card .value { font-size: 14px; font-weight: 700; color: #fff; }
+        .side-card .change { font-size: 9px; color: #34a853; }
+        .gauge-card { background: #1a1a1a; border-radius: 8px; padding: 12px; display: flex; align-items: center; justify-content: center; }
+        .gauge-wrap { position: relative; width: 50px; height: 50px; }
+        .gauge-value { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 12px; font-weight: 700; color: #fff; }
+        .gauge-label { margin-left: 8px; font-size: 8px; color: #888; }
+        .chart-bars { position: absolute; top: -40px; right: 40px; display: flex; align-items: flex-end; gap: 8px; opacity: 0.6; z-index: -1; }
+        .chart-bar { width: 30px; background: #d4af37; border-radius: 4px 4px 0 0; }
+        .arrow-up { position: absolute; top: -60px; right: 80px; z-index: -1; }
+
+        /* Features Bar */
+        .features-bar { position: relative; z-index: 10; margin: 40px 60px 0; max-width: 1400px; }
+        .features-inner { background: rgba(20,20,20,0.9); border: 1px solid #333; border-radius: 16px; padding: 24px 40px; display: flex; justify-content: space-around; align-items: center; backdrop-filter: blur(10px); flex-wrap: wrap; gap: 20px; }
+        .feature-item { display: flex; align-items: center; gap: 12px; }
+        .feature-icon { width: 40px; height: 40px; background: rgba(212,175,55,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(212,175,55,0.3); }
+        .feature-icon svg { width: 20px; height: 20px; stroke: #d4af37; fill: none; stroke-width: 2; }
+        .feature-title { font-size: 13px; font-weight: 600; color: #fff; }
+        .feature-sub { font-size: 12px; color: #888; }
+        .feature-divider { width: 1px; height: 40px; background: #333; }
+        .scroll-down { display: flex; justify-content: center; margin-top: 30px; padding-bottom: 30px; }
+        .scroll-arrow { width: 20px; height: 20px; border-right: 2px solid #d4af37; border-bottom: 2px solid #d4af37; transform: rotate(45deg); opacity: 0.6; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0) rotate(45deg); } 40% { transform: translateY(10px) rotate(45deg); } 60% { transform: translateY(5px) rotate(45deg); } }
+
+        /* WhatsApp Float */
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px; background: #25D366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4); z-index: 9999; cursor: pointer; transition: all 0.3s ease; text-decoration: none; animation: pulse-whatsapp 2s infinite; }
+        .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6); }
+        .whatsapp-float svg { width: 32px; height: 32px; fill: #ffffff; }
+        @keyframes pulse-whatsapp { 0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); } 70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); } }
+        .whatsapp-tooltip { position: fixed; bottom: 38px; right: 100px; background: #25D366; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; transform: translateX(10px); transition: all 0.3s ease; pointer-events: none; z-index: 9998; }
+        .whatsapp-tooltip::after { content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%); border-width: 6px 0 6px 6px; border-style: solid; border-color: transparent transparent transparent #25D366; }
+        .whatsapp-float:hover + .whatsapp-tooltip, .whatsapp-tooltip:hover { opacity: 1; transform: translateX(0); }
+
+        /* Sections */
+        .section-title { text-align: center; margin-bottom: 60px; }
+        .section-title h2 { font-size: 42px; font-weight: 800; color: #ffffff; margin-bottom: 12px; }
+        .section-title h2 span { color: #d4af37; }
+        .section-title p { color: #888; font-size: 16px; max-width: 500px; margin: 0 auto; }
+        .section-divider { width: 60px; height: 3px; background: #d4af37; margin: 16px auto 0; }
+
+        .services-section { padding: 100px 60px; position: relative; max-width: 1400px; margin: 0 auto; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .service-card { background: rgba(26,26,26,0.6); border: 1px solid #2a2a2a; border-radius: 16px; padding: 40px 30px; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: #d4af37; transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover { border-color: #d4af37; transform: translateY(-8px); box-shadow: 0 20px 60px rgba(212,175,55,0.1); }
+        .service-icon-wrap { width: 60px; height: 60px; background: rgba(212,175,55,0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; border: 1px solid rgba(212,175,55,0.2); }
+        .service-icon-wrap svg { width: 28px; height: 28px; stroke: #d4af37; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+        .service-card h3 { font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 12px; }
+        .service-card p { color: #999; font-size: 14px; line-height: 1.7; }
+        .service-features { margin-top: 20px; list-style: none; }
+        .service-features li { color: #bbb; font-size: 13px; padding: 6px 0; display: flex; align-items: center; gap: 8px; }
+        .service-features li::before { content: '✓'; color: #d4af37; font-weight: 700; }
+
+        /* Portfolio */
+        .portfolio-section { padding: 100px 60px; background: #070707; position: relative; }
+        .portfolio-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, #d4af37, transparent); }
+        .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; }
+        .portfolio-card { background: #111; border: 1px solid #222; border-radius: 16px; overflow: hidden; transition: all 0.4s ease; }
+        .portfolio-card:hover { border-color: #d4af37; box-shadow: 0 20px 60px rgba(212,175,55,0.15); transform: translateY(-5px); }
+        .browser-frame { height: 260px; background: #0d0d0d; position: relative; overflow: hidden; border-bottom: 1px solid #222; }
+        .browser-top { height: 28px; background: #1e1e1e; display: flex; align-items: center; padding: 0 12px; gap: 6px; border-bottom: 1px solid #333; }
+        .browser-dot { width: 8px; height: 8px; border-radius: 50%; }
+        .browser-dot.r { background: #ff5f56; }
+        .browser-dot.y { background: #ffbd2e; }
+        .browser-dot.g { background: #27c93f; }
+        .browser-url { flex: 1; height: 18px; background: #2a2a2a; border-radius: 4px; margin-left: 10px; display: flex; align-items: center; padding: 0 8px; font-size: 8px; color: #666; }
+        .browser-content { height: calc(100% - 28px); overflow: hidden; position: relative; }
+
+        .mock-rest .browser-content { background: linear-gradient(180deg, #1a0a0a 0%, #2d1212 100%); }
+        .mock-rest .mini-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(0,0,0,0.4); }
+        .mock-rest .mini-logo { font-size: 10px; font-weight: 800; color: #e8c39e; letter-spacing: 1px; }
+        .mock-rest .mini-links { display: flex; gap: 8px; }
+        .mock-rest .mini-links span { width: 20px; height: 3px; background: rgba(232,195,158,0.4); border-radius: 2px; }
+        .mock-rest .mini-hero { padding: 16px 12px; text-align: center; position: relative; }
+        .mock-rest .mini-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at center, rgba(180,80,40,0.3) 0%, transparent 70%); }
+        .mock-rest .mini-hero h4 { font-size: 14px; font-weight: 800; color: #e8c39e; margin-bottom: 6px; position: relative; z-index: 1; text-transform: uppercase; letter-spacing: 2px; }
+        .mock-rest .mini-hero p { font-size: 7px; color: rgba(232,195,158,0.7); margin-bottom: 10px; position: relative; z-index: 1; }
+        .mock-rest .mini-btn { display: inline-block; background: #c75b2a; color: #fff; font-size: 7px; font-weight: 700; padding: 5px 14px; border-radius: 20px; position: relative; z-index: 1; }
+        .mock-rest .mini-plates { display: flex; justify-content: center; gap: 8px; margin-top: 12px; position: relative; z-index: 1; }
+        .mock-rest .plate { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #8B4513, #D2691E); border: 2px solid rgba(232,195,158,0.3); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+        .mock-rest .mini-footer-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 30px; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; gap: 20px; }
+        .mock-rest .mini-footer-bar span { width: 40px; height: 4px; background: rgba(232,195,158,0.2); border-radius: 2px; }
+
+        .mock-const .browser-content { background: linear-gradient(180deg, #1a1a1a 0%, #2a2a2a 100%); }
+        .mock-const .mini-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(255,255,255,0.03); }
+        .mock-const .mini-logo { font-size: 10px; font-weight: 800; color: #f5f5f5; letter-spacing: 1px; }
+        .mock-const .mini-hero { padding: 20px 12px; text-align: left; position: relative; }
+        .mock-const .mini-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(218,165,32,0.1) 0%, transparent 60%); }
+        .mock-const .mini-hero h4 { font-size: 13px; font-weight: 800; color: #f5f5f5; margin-bottom: 4px; position: relative; z-index: 1; text-transform: uppercase; letter-spacing: 1px; }
+        .mock-const .mini-hero p { font-size: 7px; color: #aaa; margin-bottom: 10px; position: relative; z-index: 1; max-width: 70%; }
+        .mock-const .mini-btn { display: inline-block; background: #daa520; color: #111; font-size: 7px; font-weight: 700; padding: 5px 12px; border-radius: 3px; position: relative; z-index: 1; }
+        .mock-const .mini-building { position: absolute; right: 10px; bottom: 10px; width: 50px; height: 70px; background: linear-gradient(180deg, #444 0%, #333 100%); border-radius: 2px 2px 0 0; display: flex; flex-direction: column; gap: 4px; padding: 4px; align-items: center; }
+        .mock-const .mini-building .window { width: 8px; height: 6px; background: rgba(218,165,32,0.6); border-radius: 1px; }
+        .mock-const .mini-stats { display: flex; gap: 10px; margin-top: 14px; position: relative; z-index: 1; }
+        .mock-const .mini-stat { text-align: center; }
+        .mock-const .mini-stat .num { font-size: 12px; font-weight: 800; color: #daa520; }
+        .mock-const .mini-stat .lbl { font-size: 6px; color: #777; text-transform: uppercase; }
+
+        .mock-dent .browser-content { background: linear-gradient(180deg, #e8f4fc 0%, #d0e8f7 100%); }
+        .mock-dent .mini-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(255,255,255,0.8); }
+        .mock-dent .mini-logo { font-size: 10px; font-weight: 800; color: #0a5a8a; letter-spacing: 1px; }
+        .mock-dent .mini-hero { padding: 16px 12px; text-align: center; position: relative; }
+        .mock-dent .mini-hero::before { content: ''; position: absolute; top: -20px; right: -20px; width: 80px; height: 80px; background: rgba(10,90,138,0.08); border-radius: 50%; }
+        .mock-dent .mini-hero h4 { font-size: 13px; font-weight: 800; color: #0a5a8a; margin-bottom: 4px; position: relative; z-index: 1; }
+        .mock-dent .mini-hero p { font-size: 7px; color: #5588aa; margin-bottom: 10px; position: relative; z-index: 1; }
+        .mock-dent .mini-btn { display: inline-block; background: #0a5a8a; color: #fff; font-size: 7px; font-weight: 700; padding: 5px 14px; border-radius: 20px; position: relative; z-index: 1; }
+        .mock-dent .mini-services { display: flex; justify-content: center; gap: 8px; margin-top: 12px; position: relative; z-index: 1; }
+        .mock-dent .mini-svc { width: 44px; height: 44px; border-radius: 10px; background: #fff; box-shadow: 0 2px 8px rgba(10,90,138,0.1); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .mock-dent .mini-bottom-bar { position: absolute; bottom: 0; left: 0; right: 0; height: 24px; background: #0a5a8a; display: flex; align-items: center; justify-content: center; }
+        .mock-dent .mini-bottom-bar span { color: rgba(255,255,255,0.6); font-size: 7px; font-weight: 600; letter-spacing: 1px; }
+
+        .mock-adv .browser-content { background: linear-gradient(180deg, #0f0f1a 0%, #1a1a2e 100%); }
+        .mock-adv .mini-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(212,175,55,0.1); }
+        .mock-adv .mini-logo { font-size: 10px; font-weight: 800; color: #d4af37; letter-spacing: 2px; }
+        .mock-adv .mini-hero { padding: 18px 12px; text-align: center; position: relative; }
+        .mock-adv .mini-hero::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100px; height: 100px; background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%); }
+        .mock-adv .mini-hero h4 { font-size: 12px; font-weight: 800; color: #d4af37; margin-bottom: 6px; position: relative; z-index: 1; text-transform: uppercase; letter-spacing: 2px; }
+        .mock-adv .mini-hero p { font-size: 7px; color: #8899aa; margin-bottom: 12px; position: relative; z-index: 1; }
+        .mock-adv .mini-btn { display: inline-block; background: transparent; color: #d4af37; font-size: 7px; font-weight: 700; padding: 5px 14px; border-radius: 3px; border: 1px solid #d4af37; position: relative; z-index: 1; }
+        .mock-adv .mini-areas { display: flex; justify-content: center; gap: 6px; margin-top: 14px; position: relative; z-index: 1; }
+        .mock-adv .mini-area { background: rgba(212,175,55,0.08); border: 1px solid rgba(212,175,55,0.15); padding: 4px 8px; border-radius: 4px; font-size: 6px; color: #d4af37; font-weight: 600; }
+
+        .mock-clin .browser-content { background: linear-gradient(180deg, #f0f7f0 0%, #e0f0e0 100%); }
+        .mock-clin .mini-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(255,255,255,0.9); }
+        .mock-clin .mini-logo { font-size: 10px; font-weight: 800; color: #2d7a2d; letter-spacing: 1px; }
+        .mock-clin .mini-hero { padding: 16px 12px; text-align: left; position: relative; }
+        .mock-clin .mini-hero h4 { font-size: 13px; font-weight: 800; color: #2d7a2d; margin-bottom: 4px; position: relative; z-index: 1; }
+        .mock-clin .mini-hero p { font-size: 7px; color: #5a9a5a; margin-bottom: 10px; position: relative; z-index: 1; max-width: 60%; }
+        .mock-clin .mini-btn { display: inline-block; background: #2d7a2d; color: #fff; font-size: 7px; font-weight: 700; padding: 5px 12px; border-radius: 20px; position: relative; z-index: 1; }
+        .mock-clin .mini-cross { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; }
+        .mock-clin .mini-cross::before { content: ''; position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 100%; height: 12px; background: #c62828; border-radius: 2px; }
+        .mock-clin .mini-cross::after { content: ''; position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: 12px; height: 100%; background: #c62828; border-radius: 2px; }
+        .mock-clin .mini-cards { display: flex; gap: 6px; margin-top: 12px; position: relative; z-index: 1; }
+        .mock-clin .mini-card { flex: 1; background: #fff; border-radius: 6px; padding: 6px; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+        .mock-clin .mini-card .icon { font-size: 12px; margin-bottom: 2px; }
+        .mock-clin .mini-card .txt { font-size: 5px; color: #555; font-weight: 600; }
+
+        .mock-imo .browser-content { background: linear-gradient(180deg, #1a1510 0%, #2a2015 100%); }
+        .mock-imo .mini-nav { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(0,0,0,0.4); }
+        .mock-imo .mini-logo { font-size: 10px; font-weight: 800; color: #d4af37; letter-spacing: 2px; }
+        .mock-imo .mini-hero { padding: 14px 12px; text-align: center; position: relative; }
+        .mock-imo .mini-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(ellipse at top, rgba(212,175,55,0.1) 0%, transparent 60%); }
+        .mock-imo .mini-search { background: rgba(255,255,255,0.1); border: 1px solid rgba(212,175,55,0.2); border-radius: 20px; padding: 5px 12px; font-size: 7px; color: rgba(255,255,255,0.4); margin-bottom: 12px; position: relative; z-index: 1; text-align: left; }
+        .mock-imo .mini-hero h4 { font-size: 12px; font-weight: 800; color: #f5f5f5; margin-bottom: 4px; position: relative; z-index: 1; }
+        .mock-imo .mini-hero p { font-size: 7px; color: #aaa; margin-bottom: 10px; position: relative; z-index: 1; }
+        .mock-imo .mini-properties { display: flex; justify-content: center; gap: 6px; position: relative; z-index: 1; }
+        .mock-imo .mini-prop { width: 50px; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,175,55,0.1); border-radius: 6px; overflow: hidden; }
+        .mock-imo .mini-prop .prop-img { height: 30px; background: linear-gradient(135deg, #3a3020, #5a4a30); display: flex; align-items: center; justify-content: center; font-size: 10px; }
+        .mock-imo .mini-prop .prop-info { padding: 4px; }
+        .mock-imo .mini-prop .prop-info .price { font-size: 7px; font-weight: 700; color: #d4af37; }
+        .mock-imo .mini-prop .prop-info .loc { font-size: 5px; color: #777; }
+
+        .portfolio-info { padding: 24px; }
+        .portfolio-info .tag { display: inline-block; background: rgba(212,175,55,0.1); color: #d4af37; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; border: 1px solid rgba(212,175,55,0.2); }
+        .portfolio-info h3 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+        .portfolio-info p { color: #888; font-size: 13px; line-height: 1.6; }
+
+        /* Testimonials */
+        .testimonials-section { padding: 100px 60px; position: relative; max-width: 1400px; margin: 0 auto; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .testimonial-card { background: rgba(26,26,26,0.5); border: 1px solid #2a2a2a; border-radius: 20px; padding: 40px 30px; position: relative; transition: all 0.3s ease; }
+        .testimonial-card:hover { border-color: #d4af37; box-shadow: 0 15px 50px rgba(212,175,55,0.08); }
+        .testimonial-card::before { content: '"'; position: absolute; top: 20px; right: 30px; font-size: 80px; color: rgba(212,175,55,0.1); font-family: Georgia, serif; line-height: 1; }
+        .stars { display: flex; gap: 4px; margin-bottom: 20px; }
+        .stars span { color: #d4af37; font-size: 18px; }
+        .testimonial-text { color: #ccc; font-size: 15px; line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+        .testimonial-author { display: flex; align-items: center; gap: 14px; }
+        .author-avatar { width: 50px; height: 50px; border-radius: 50%; background: linear-gradient(135deg, #d4af37, #8B7355); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; color: #0a0a0a; }
+        .author-info h4 { font-size: 15px; font-weight: 700; color: #fff; }
+        .author-info span { font-size: 12px; color: #888; }
+        .result-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(52,168,83,0.1); color: #34a853; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 20px; margin-top: 12px; border: 1px solid rgba(52,168,83,0.2); }
+
+        /* CTA */
+        .cta-section { padding: 100px 60px; text-align: center; position: relative; overflow: hidden; }
+        .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+        .cta-section h2 { font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 16px; position: relative; z-index: 1; }
+        .cta-section h2 span { color: #d4af37; }
+        .cta-section p { color: #888; font-size: 18px; max-width: 500px; margin: 0 auto 40px; position: relative; z-index: 1; }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+
+        /* Footer */
+        footer { background: #050505; border-top: 1px solid #1a1a1a; padding: 50px 60px 30px; text-align: center; }
+        .footer-logo { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; }
+        .footer-logo .logo-circle { width: 48px; height: 48px; }
+        .footer-logo .logo-circle svg { width: 32px; height: 32px; }
+        .footer-logo .impulse { font-weight: 800; font-size: 20px; letter-spacing: 4px; color: #fff; }
+        .footer-logo .subline { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 3px; }
+        .footer-logo .subline .line { width: 20px; height: 1.5px; background: #d4af37; }
+        .footer-logo .subline .marketing { font-size: 9px; letter-spacing: 4px; color: #d4af37; font-weight: 500; text-transform: uppercase; }
+        footer p { color: #555; font-size: 13px; }
+
+        @media (max-width: 1100px) {
+            .hero { flex-direction: column; padding: 30px; }
+            .hero-left h1 { font-size: 40px; }
+            .laptop { width: 100%; }
+            nav { padding: 20px 30px; flex-wrap: wrap; gap: 15px; }
+            .nav-links { display: none; }
+            .features-bar { margin: 30px; }
+            .features-inner { flex-direction: column; }
+            .feature-divider { display: none; }
+            .services-section, .portfolio-section, .testimonials-section, .cta-section { padding: 60px 30px; }
+            .section-title h2 { font-size: 32px; }
+            .whatsapp-float { width: 55px; height: 55px; bottom: 20px; right: 20px; }
+            .whatsapp-float svg { width: 28px; height: 28px; }
+            .whatsapp-tooltip { display: none; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <!-- Navbar com Logo Oficial Melhorado -->
+    <nav>
+        <div class="logo">
+            <div class="logo-circle">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#f9e79f"/>
+                            <stop offset="30%" style="stop-color:#f4d03f"/>
+                            <stop offset="60%" style="stop-color:#d4af37"/>
+                            <stop offset="100%" style="stop-color:#b7950b"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- M principal com pernas mais grossas -->
+                    <path d="M12,82 L12,22 L20,22 L35,50 L50,22 L58,22 L58,82 L50,82 L50,38 L38,60 L32,60 L20,38 L20,82 Z" fill="url(#goldGrad)"/>
+                    <!-- Seta saindo do topo direito do M -->
+                    <path d="M52,28 L78,8 L72,22 L85,18 L68,35 L70,22 Z" fill="url(#goldGrad)"/>
+                </svg>
+            </div>
+            <div class="logo-text-wrap">
+                <div class="impulse">IMPULSE</div>
+                <div class="subline">
+                    <div class="line"></div>
+                    <div class="marketing">MARKETING DIGITAL</div>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#inicio" class="active">Início</a>
+            <a href="#servicos">Serviços</a>
+            <a href="#portfolio">Portfólio</a>
+            <a href="#depoimentos">Depoimentos</a>
+            <a href="#contato">Contato</a>
+        </div>
+
+        <button class="btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            SOLICITAR ORÇAMENTO
+        </button>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-left">
+            <h1>
+                <span class="white">MAIS </span><span class="gold">VISIBILIDADE.</span><br>
+                <span class="white">MAIS </span><span class="gold">CLIENTES.</span><br>
+                <span class="white">MAIS </span><span class="gold">RESULTADOS.</span>
+            </h1>
+            <div class="divider"></div>
+            <p>Especialistas em <span class="gold">Google Ads</span> e Criação de Sites Profissionais para empresas que querem crescer de verdade.</p>
+            <div class="hero-buttons">
+                <button class="btn-gold">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                    SOLICITAR ORÇAMENTO
+                </button>
+                <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento" target="_blank" class="btn-outline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    FALAR NO WHATSAPP
+                </a>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="badge badge-google">
+                <div>
+                    <div class="google-icon"><div class="r1"></div><div class="y1"></div><div class="g1"></div></div>
+                    <span class="badge-text">Google Ads</span>
+                </div>
+            </div>
+            <div class="badge badge-site">
+                <div><div style="font-size: 22px;">🌐</div><span class="badge-text">Sites<br>Profissionais</span></div>
+            </div>
+            <div class="badge badge-traffic">
+                <div><div style="font-size: 20px;">📈</div><span class="badge-text">Mais Tráfego<br>Mais Vendas</span></div>
+            </div>
+            <div class="laptop">
+                <div class="laptop-screen">
+                    <div class="dash-header"><span>Performance</span><div class="dash-google"><div class="dash-google-inner"><div class="r"></div><div class="y"></div><div class="g"></div></div></div></div>
+                    <div class="metrics-row">
+                        <div class="metric-card"><div class="metric-label">Cliques</div><div class="metric-value">7,45 mil</div><div class="metric-change">+23,6%</div></div>
+                        <div class="metric-card"><div class="metric-label">Conversões</div><div class="metric-value">352</div><div class="metric-change">+51,2%</div></div>
+                        <div class="metric-card"><div class="metric-label">Custo/Conv.</div><div class="metric-value">R$ 23,18</div><div class="metric-change">-18,7%</div></div>
+                        <div class="metric-card"><div class="metric-label">Taxa de conversão</div><div class="metric-value">4,73%</div><div class="metric-change">+12,4%</div></div>
+                    </div>
+                    <div class="dash-bottom">
+                        <div class="chart-area">
+                            <div class="chart-title">Evolução de Resultados</div>
+                            <svg class="chart-svg" viewBox="0 0 300 80">
+                                <defs><linearGradient id="chartGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#d4af37;stop-opacity:0.3"/><stop offset="100%" style="stop-color:#d4af37;stop-opacity:0"/></linearGradient></defs>
+                                <path d="M0,70 Q30,65 50,55 T100,45 T150,35 T200,25 T250,15 T300,5" fill="none" stroke="#d4af37" stroke-width="2"/>
+                                <path d="M0,70 Q30,65 50,55 T100,45 T150,35 T200,25 T250,15 T300,5 L300,80 L0,80 Z" fill="url(#chartGrad)"/>
+                                <circle cx="300" cy="5" r="4" fill="#d4af37"/>
+                            </svg>
+                        </div>
+                        <div class="side-cards">
+                            <div class="side-card"><div class="label">Investimento</div><div class="value">R$ 16.752,90</div><div class="change">+28,5%</div></div>
+                            <div class="gauge-card">
+                                <div class="gauge-wrap">
+                                    <svg width="50" height="50" viewBox="0 0 50 50"><circle cx="25" cy="25" r="20" fill="none" stroke="#333" stroke-width="4"/><circle cx="25" cy="25" r="20" fill="none" stroke="#d4af37" stroke-width="4" stroke-dasharray="106" stroke-dashoffset="16" transform="rotate(-90 25 25)"/></svg>
+                                    <div class="gauge-value">85%</div>
+                                </div>
+                                <div class="gauge-label">Otimização</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="laptop-base"></div>
+                <div class="laptop-trackpad"></div>
+            </div>
+            <div class="chart-bars">
+                <div class="chart-bar" style="height: 80px;"></div>
+                <div class="chart-bar" style="height: 120px;"></div>
+                <div class="chart-bar" style="height: 100px;"></div>
+                <div class="chart-bar" style="height: 160px;"></div>
+                <div class="chart-bar" style="height: 140px;"></div>
+                <div class="chart-bar" style="height: 200px;"></div>
+            </div>
+            <div class="arrow-up">
+                <svg width="120" height="80" viewBox="0 0 120 80"><path d="M10,70 Q40,60 60,40 T100,10 L95,15 M100,10 L105,20" fill="none" stroke="#d4af37" stroke-width="3" stroke-linecap="round"/></svg>
+            </div>
+        </div>
+    </section>
+
+    <div class="features-bar">
+        <div class="features-inner">
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 8 4 4-4 4"/><path d="M8 12h8"/></svg>
+                </div>
+                <div><div class="feature-title">Estratégias</div><div class="feature-sub">Personalizadas</div></div>
+            </div>
+            <div class="feature-divider"></div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <div><div class="feature-title">Foco em</div><div class="feature-sub">Resultados</div></div>
+            </div>
+            <div class="feature-divider"></div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                </div>
+                <div><div class="feature-title">Time</div><div class="feature-sub">Especializado</div></div>
+            </div>
+            <div class="feature-divider"></div>
+            <div class="feature-item">
+                <div class="feature-icon">
+                    <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div><div class="feature-title">Transparência e</div><div class="feature-sub">Compromisso</div></div>
+            </div>
+        </div>
+    </div>
+    <div class="scroll-down"><div class="scroll-arrow"></div></div>
+
+    <section id="servicos" class="services-section">
+        <div class="section-title">
+            <h2>Nossos <span>Serviços</span></h2>
+            <p>Soluções completas em marketing digital para impulsionar o crescimento do seu negócio.</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <h3>Gestão de Google Ads</h3>
+                <p>Campanhas otimizadas para gerar leads qualificados e maximizar seu retorno sobre investimento.</p>
+                <ul class="service-features">
+                    <li>Campanhas de Pesquisa e Display</li>
+                    <li>Remarketing Inteligente</li>
+                    <li>Otimização Contínua de CPC</li>
+                    <li>Relatórios Semanais Detalhados</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap">
+                    <svg viewBox="0 0 24 24"><rect width="18" height="14" x="3" y="3" rx="2"/><path d="M3 7h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></svg>
+                </div>
+                <h3>Criação de Sites</h3>
+                <p>Sites profissionais, responsivos e otimizados para converter visitantes em clientes.</p>
+                <ul class="service-features">
+                    <li>Design Responsivo e Moderno</li>
+                    <li>SEO Técnico Integrado</li>
+                    <li>Velocidade de Carregamento</li>
+                    <li>Integração com WhatsApp</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" x2="12" y1="22.08" y2="12"/></svg>
+                </div>
+                <h3>SEO e Otimização</h3>
+                <p>Estratégias para colocar seu site no topo do Google organicamente.</p>
+                <ul class="service-features">
+                    <li>Auditoria Técnica Completa</li>
+                    <li>Otimização de Conteúdo</li>
+                    <li>Link Building Estratégico</li>
+                    <li>Monitoramento de Rankings</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                </div>
+                <h3>Identidade Visual</h3>
+                <p>Criação de marca completa: logo, paleta de cores, tipografia e manual da marca.</p>
+                <ul class="service-features">
+                    <li>Design de Logo Profissional</li>
+                    <li>Paleta de Cores e Tipografia</li>
+                    <li>Manual da Marca</li>
+                    <li>Artes para Redes Sociais</li>
+                </ul>
+            </div>
+            <div class="service-card">
+                <div class="service-icon-wrap">
+                    <svg viewBox="0 0 24 24"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>
+                </div>
+                <h3>Consultoria Estratégica</h3>
+                <p>Análise profunda do seu negócio com plano de ação personalizado para crescer online.</p>
+                <ul class="service-features">
+                    <li>Análise de Concorrência</li>
+                    <li>Definição de Personas</li>
+                    <li>Funil de Vendas</li>
+                    <li>Plano de Ação 90 Dias</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio-section">
+        <div class="section-title">
+            <h2>Sites que <span>Entregamos</span></h2>
+            <p>Layouts exclusivos desenvolvidos para diversos segmentos do mercado.</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-card">
+                <div class="browser-frame mock-rest">
+                    <div class="browser-top">
+                        <div class="browser-dot r"></div>
+                        <div class="browser-dot y"></div>
+                        <div class="browser-dot g"></div>
+                        <div class="browser-url">saborearte.com.br</div>
+                    </div>
+                    <div class="browser-content">
+                        <div class="mini-nav">
+                            <div class="mini-logo">SABOR & ARTE</div>
+                            <div class="mini-links"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="mini-hero">
+                            <h4>Experiência Gastronômica</h4>
+                            <p>Sabores autênticos que encantam seu paladar</p>
+                            <div class="mini-btn">RESERVAR MESA</div>
+                            <div class="mini-plates">
+                                <div class="plate">🍝</div>
+                                <div class="plate">🥩</div>
+                                <div class="plate">🍷</div>
+                            </div>
+                        </div>
+                        <div class="mini-footer-bar"><span></span><span></span><span></span></div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="tag">Restaurante</span>
+                    <h3>Sabor & Arte</h3>
+                    <p>Site institucional com cardápio digital, reservas online e integração com delivery.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="browser-frame mock-const">
+                    <div class="browser-top">
+                        <div class="browser-dot r"></div>
+                        <div class="browser-dot y"></div>
+                        <div class="browser-dot g"></div>
+                        <div class="browser-url">construtoraforte.com.br</div>
+                    </div>
+                    <div class="browser-content">
+                        <div class="mini-nav">
+                            <div class="mini-logo">CONSTRUTORA FORTE</div>
+                            <div class="mini-links"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="mini-hero">
+                            <h4>Construindo o Futuro</h4>
+                            <p>Qualidade e compromisso em cada obra entregue</p>
+                            <div class="mini-btn">SOLICITAR ORÇAMENTO</div>
+                            <div class="mini-stats">
+                                <div class="mini-stat"><div class="num">150+</div><div class="lbl">Obras</div></div>
+                                <div class="mini-stat"><div class="num">12</div><div class="lbl">Anos</div></div>
+                                <div class="mini-stat"><div class="num">98%</div><div class="lbl">Satisfação</div></div>
+                            </div>
+                            <div class="mini-building">
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                                <div class="window"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="tag">Construção Civil</span>
+                    <h3>Construtora Forte</h3>
+                    <p>Portfólio de obras, galeria de projetos e formulário de orçamento integrado.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="browser-frame mock-dent">
+                    <div class="browser-top">
+                        <div class="browser-dot r"></div>
+                        <div class="browser-dot y"></div>
+                        <div class="browser-dot g"></div>
+                        <div class="browser-url">sorrisoperfeito.com.br</div>
+                    </div>
+                    <div class="browser-content">
+                        <div class="mini-nav">
+                            <div class="mini-logo">SORRISO PERFEITO</div>
+                            <div class="mini-links"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="mini-hero">
+                            <h4>Seu Sorriso em Boas Mãos</h4>
+                            <p>Odontologia moderna com resultados surpreendentes</p>
+                            <div class="mini-btn">AGENDAR CONSULTA</div>
+                            <div class="mini-services">
+                                <div class="mini-svc">🦷</div>
+                                <div class="mini-svc">✨</div>
+                                <div class="mini-svc">😁</div>
+                            </div>
+                        </div>
+                        <div class="mini-bottom-bar"><span>CLÍNICA ODONTOLÓGICA</span></div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="tag">Odontologia</span>
+                    <h3>Sorriso Perfeito</h3>
+                    <p>Site com agendamento online, apresentação de tratamentos e depoimentos de pacientes.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="browser-frame mock-adv">
+                    <div class="browser-top">
+                        <div class="browser-dot r"></div>
+                        <div class="browser-dot y"></div>
+                        <div class="browser-dot g"></div>
+                        <div class="browser-url">silvaadvocacia.com.br</div>
+                    </div>
+                    <div class="browser-content">
+                        <div class="mini-nav">
+                            <div class="mini-logo">SILVA & ASSOCIADOS</div>
+                            <div class="mini-links"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="mini-hero">
+                            <h4>Excelência Jurídica</h4>
+                            <p>Defendendo seus direitos com ética e dedicação</p>
+                            <div class="mini-btn">CONSULTA GRATUITA</div>
+                            <div class="mini-areas">
+                                <div class="mini-area">TRABALHISTA</div>
+                                <div class="mini-area">CIVIL</div>
+                                <div class="mini-area">EMPRESARIAL</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="tag">Advocacia</span>
+                    <h3>Advocacia Silva & Associados</h3>
+                    <p>Site institucional com áreas de atuação, blog jurídico e formulário de consulta.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="browser-frame mock-clin">
+                    <div class="browser-top">
+                        <div class="browser-dot r"></div>
+                        <div class="browser-dot y"></div>
+                        <div class="browser-dot g"></div>
+                        <div class="browser-url">clinicavida.com.br</div>
+                    </div>
+                    <div class="browser-content">
+                        <div class="mini-nav">
+                            <div class="mini-logo">CLÍNICA VIDA</div>
+                            <div class="mini-links"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="mini-hero">
+                            <h4>Cuidando da Sua Saúde</h4>
+                            <p>Atendimento humanizado com especialistas renomados</p>
+                            <div class="mini-btn">MARCAR CONSULTA</div>
+                            <div class="mini-cross"></div>
+                            <div class="mini-cards">
+                                <div class="mini-card"><div class="icon">🩺</div><div class="txt">Cardiologia</div></div>
+                                <div class="mini-card"><div class="icon">🧠</div><div class="txt">Neurologia</div></div>
+                                <div class="mini-card"><div class="icon">👶</div><div class="txt">Pediatria</div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="tag">Clínica Médica</span>
+                    <h3>Clínica Vida</h3>
+                    <p>Site com especialidades médicas, agendamento online e área do paciente.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-card">
+                <div class="browser-frame mock-imo">
+                    <div class="browser-top">
+                        <div class="browser-dot r"></div>
+                        <div class="browser-dot y"></div>
+                        <div class="browser-dot g"></div>
+                        <div class="browser-url">imoveispremium.com.br</div>
+                    </div>
+                    <div class="browser-content">
+                        <div class="mini-nav">
+                            <div class="mini-logo">IMÓVEIS PREMIUM</div>
+                            <div class="mini-links"><span></span><span></span><span></span></div>
+                        </div>
+                        <div class="mini-hero">
+                            <div class="mini-search">🔍 Buscar imóveis...</div>
+                            <h4>Encontre seu Lar Ideal</h4>
+                            <p>Os melhores imóveis com as melhores condições</p>
+                            <div class="mini-properties">
+                                <div class="mini-prop">
+                                    <div class="prop-img">🏠</div>
+                                    <div class="prop-info"><div class="price">R$ 850K</div><div class="loc">Jardins, SP</div></div>
+                                </div>
+                                <div class="mini-prop">
+                                    <div class="prop-img">🏢</div>
+                                    <div class="prop-info"><div class="price">R$ 1.2M</div><div class="loc">Moema, SP</div></div>
+                                </div>
+                                <div class="mini-prop">
+                                    <div class="prop-img">🏡</div>
+                                    <div class="prop-info"><div class="price">R$ 2.5M</div><div class="loc">Alphaville</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="portfolio-info">
+                    <span class="tag">Imobiliária</span>
+                    <h3>Imóveis Premium</h3>
+                    <p>Portal imobiliário com busca avançada, galeria de fotos e simulador de financiamento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="depoimentos" class="testimonials-section">
+        <div class="section-title">
+            <h2>O que nossos <span>Clientes</span> dizem</h2>
+            <p>Resultados reais de empresas que confiaram na Impulse.</p>
+            <div class="section-divider"></div>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                <p class="testimonial-text">"Contratamos a Impulse para gerenciar nossas campanhas no Google Ads e o resultado foi impressionante. Em 3 meses, triplicamos o número de reservas pelo site."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">RF</div>
+                    <div class="author-info"><h4>Ricardo Fonseca</h4><span>Proprietário — Sabor & Arte</span></div>
+                </div>
+                <div class="result-badge">📈 +312% em reservas</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                <p class="testimonial-text">"O site que a Impulse criou para nossa construtora é simplesmente fantástico. Já recebemos mais de 40 orçamentos no primeiro mês após o lançamento."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AM</div>
+                    <div class="author-info"><h4>André Mendes</h4><span>Diretor — Construtora Forte</span></div>
+                </div>
+                <div class="result-badge">📈 +40 orçamentos/mês</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                <p class="testimonial-text">"Profissionalismo e resultados. Nosso consultório nunca teve tanta visibilidade online. O ROI das campanhas superou todas as expectativas."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">DL</div>
+                    <div class="author-info"><h4>Dra. Luísa Torres</h4><span>Cirurgiã-Dentista — Sorriso Perfeito</span></div>
+                </div>
+                <div class="result-badge">📈 +180% de novos pacientes</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                <p class="testimonial-text">"A equipe da Impulse entendeu perfeitamente a necessidade do nosso escritório. O site transmite credibilidade e já gerou vários leads qualificados."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">CS</div>
+                    <div class="author-info"><h4>Carlos Silva</h4><span>Advogado — Silva & Associados</span></div>
+                </div>
+                <div class="result-badge">📈 +25 leads qualificados/mês</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                <p class="testimonial-text">"Transformaram nossa presença digital. O sistema de agendamento online facilitou muito a rotina da clínica e os pacientes adoraram a praticidade."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">FP</div>
+                    <div class="author-info"><h4>Fernanda Pereira</h4><span>Gerente — Clínica Vida</span></div>
+                </div>
+                <div class="result-badge">📈 +150% de agendamentos</div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+                <p class="testimonial-text">"O portal imobiliário ficou incrível! As ferramentas de busca e o simulador de financiamento são diferenciais que nos colocam à frente da concorrência."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JO</div>
+                    <div class="author-info"><h4>João Oliveira</h4><span>Corretor — Imóveis Premium</span></div>
+                </div>
+                <div class="result-badge">📈 +200% de visitas no site</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="cta-section">
+        <h2>Pronto para <span>crescer</span>?</h2>
+        <p>Entre em contato agora e descubra como podemos transformar sua presença digital em resultados concretos.</p>
+        <div class="cta-buttons">
+            <button class="btn-gold">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
+                SOLICITAR ORÇAMENTO
+            </button>
+            <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento" target="_blank" class="btn-outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                FALAR NO WHATSAPP
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer com Logo Oficial Melhorado -->
+    <footer>
+        <div class="footer-logo">
+            <div class="logo-circle">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldGradFooter" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#f9e79f"/>
+                            <stop offset="30%" style="stop-color:#f4d03f"/>
+                            <stop offset="60%" style="stop-color:#d4af37"/>
+                            <stop offset="100%" style="stop-color:#b7950b"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M12,82 L12,22 L20,22 L35,50 L50,22 L58,22 L58,82 L50,82 L50,38 L38,60 L32,60 L20,38 L20,82 Z" fill="url(#goldGradFooter)"/>
+                    <path d="M52,28 L78,8 L72,22 L85,18 L68,35 L70,22 Z" fill="url(#goldGradFooter)"/>
+                </svg>
+            </div>
+            <div class="logo-text-wrap">
+                <div class="impulse">IMPULSE</div>
+                <div class="subline">
+                    <div class="line"></div>
+                    <div class="marketing">MARKETING DIGITAL</div>
+                    <div class="line"></div>
+                </div>
+            </div>
+        </div>
+        <p>© 2026 Impulse Marketing Digital. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- WhatsApp Flutuante -->
+    <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+    <div class="whatsapp-tooltip">Fale conosco no WhatsApp</div>
+</body>
+</html>
