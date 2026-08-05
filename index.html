@@ -316,7 +316,18 @@
             nav { padding: 20px 0; flex-wrap: wrap; gap: 15px; }
             .nav-links { display: none; }
             .features-bar { margin: 30px 0; }
-            .features-inner { flex-direction: column; }
+            .features-inner {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+                padding: 20px;
+            }
+            .feature-item {
+                flex: 0 0 calc(50% - 20px);
+                justify-content: center;
+                text-align: left;
+            }
             .feature-divider { display: none; }
             .services-section, .portfolio-section, .testimonials-section, .cta-section { padding: 60px 0; }
             .section-title h2 { font-size: 28px; }
@@ -333,8 +344,20 @@
             .services-grid { grid-template-columns: 1fr; }
             .portfolio-grid { grid-template-columns: 1fr; }
             .testimonials-grid { grid-template-columns: 1fr; }
+            .features-inner {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+            .feature-item {
+                flex: none;
+                width: 100%;
+                max-width: 280px;
+                justify-content: flex-start;
+            }
         }
     </style>
+<base target="_blank">
 <base target="_blank">
 </head>
 <body>
@@ -372,11 +395,11 @@
         </div>
 
         <div class="nav-links">
-            <a href="#inicio" class="active">Início</a>
-            <a href="#servicos">Serviços</a>
-            <a href="#portfolio">Portfólio</a>
-            <a href="#depoimentos">Depoimentos</a>
-            <a href="#contato">Contato</a>
+            <a href="#inicio" class="active" target="_self">Início</a>
+            <a href="#servicos" target="_self">Serviços</a>
+            <a href="#portfolio" target="_self">Portfólio</a>
+            <a href="#depoimentos" target="_self">Depoimentos</a>
+            <a href="#contato" target="_self">Contato</a>
         </div>
 
         <button class="btn-primary">
