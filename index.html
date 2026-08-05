@@ -9,11 +9,14 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         body { font-family: 'Inter', sans-serif; background-color: #0a0a0a; color: #ffffff; overflow-x: hidden; }
+        .site-container { max-width: 1400px; margin: 0 auto; width: 100%; position: relative; }
+        @media (max-width: 1440px) { .site-container { padding: 0 20px; } }
+        @media (max-width: 768px) { .site-container { padding: 0 15px; } }
         .bg-glow-1 { position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 0; }
         .bg-glow-2 { position: absolute; bottom: 200px; left: -100px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; z-index: 0; }
 
         /* ======== NAVBAR ======== */
-        nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 60px; position: relative; z-index: 10; }
+        nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; position: relative; z-index: 10; max-width: 1400px; margin: 0 auto; }
 
         /* Logo Oficial - Mais nítido e fiel */
         .logo { display: flex; align-items: center; gap: 14px; }
@@ -57,7 +60,7 @@
         .btn-primary svg { width: 16px; height: 16px; }
 
         /* Hero */
-        .hero { display: flex; padding: 60px; gap: 60px; align-items: center; position: relative; z-index: 5; max-width: 1400px; margin: 0 auto; }
+        .hero { display: flex; padding: 60px 0; gap: 60px; align-items: center; position: relative; z-index: 5; max-width: 1400px; margin: 0 auto; }
         .hero-left { flex: 1; max-width: 550px; }
         .hero-left h1 { font-size: 56px; font-weight: 900; line-height: 1.1; margin-bottom: 24px; letter-spacing: -1px; }
         .hero-left h1 .white { color: #ffffff; }
@@ -126,7 +129,7 @@
         .arrow-up { position: absolute; top: -60px; right: 80px; z-index: -1; }
 
         /* Features Bar */
-        .features-bar { position: relative; z-index: 10; margin: 40px 60px 0; max-width: 1400px; }
+        .features-bar { position: relative; z-index: 10; margin: 40px 0 0; max-width: 1400px; }
         .features-inner { background: rgba(20,20,20,0.9); border: 1px solid #333; border-radius: 16px; padding: 24px 40px; display: flex; justify-content: space-around; align-items: center; backdrop-filter: blur(10px); flex-wrap: wrap; gap: 20px; }
         .feature-item { display: flex; align-items: center; gap: 12px; }
         .feature-icon { width: 40px; height: 40px; background: rgba(212,175,55,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(212,175,55,0.3); }
@@ -154,7 +157,7 @@
         .section-title p { color: #888; font-size: 16px; max-width: 500px; margin: 0 auto; }
         .section-divider { width: 60px; height: 3px; background: #d4af37; margin: 16px auto 0; }
 
-        .services-section { padding: 100px 60px; position: relative; max-width: 1400px; margin: 0 auto; }
+        .services-section { padding: 100px 0; position: relative; max-width: 1400px; margin: 0 auto; }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
         .service-card { background: rgba(26,26,26,0.6); border: 1px solid #2a2a2a; border-radius: 16px; padding: 40px 30px; transition: all 0.4s ease; position: relative; overflow: hidden; }
         .service-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: #d4af37; transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
@@ -169,7 +172,7 @@
         .service-features li::before { content: '✓'; color: #d4af37; font-weight: 700; }
 
         /* Portfolio */
-        .portfolio-section { padding: 100px 60px; background: #070707; position: relative; }
+        .portfolio-section { padding: 100px 0; background: #070707; position: relative; }
         .portfolio-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 1px; background: linear-gradient(90deg, transparent, #d4af37, transparent); }
         .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 30px; max-width: 1400px; margin: 0 auto; }
         .portfolio-card { background: #111; border: 1px solid #222; border-radius: 16px; overflow: hidden; transition: all 0.4s ease; }
@@ -273,7 +276,7 @@
         .portfolio-info p { color: #888; font-size: 13px; line-height: 1.6; }
 
         /* Testimonials */
-        .testimonials-section { padding: 100px 60px; position: relative; max-width: 1400px; margin: 0 auto; }
+        .testimonials-section { padding: 100px 0; position: relative; max-width: 1400px; margin: 0 auto; }
         .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
         .testimonial-card { background: rgba(26,26,26,0.5); border: 1px solid #2a2a2a; border-radius: 20px; padding: 40px 30px; position: relative; transition: all 0.3s ease; }
         .testimonial-card:hover { border-color: #d4af37; box-shadow: 0 15px 50px rgba(212,175,55,0.08); }
@@ -288,7 +291,7 @@
         .result-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(52,168,83,0.1); color: #34a853; font-size: 12px; font-weight: 600; padding: 6px 14px; border-radius: 20px; margin-top: 12px; border: 1px solid rgba(52,168,83,0.2); }
 
         /* CTA */
-        .cta-section { padding: 100px 60px; text-align: center; position: relative; overflow: hidden; }
+        .cta-section { padding: 100px 0; text-align: center; position: relative; overflow: hidden; }
         .cta-section::before { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(212,175,55,0.08) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
         .cta-section h2 { font-size: 42px; font-weight: 800; color: #fff; margin-bottom: 16px; position: relative; z-index: 1; }
         .cta-section h2 span { color: #d4af37; }
@@ -296,7 +299,7 @@
         .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
 
         /* Footer */
-        footer { background: #050505; border-top: 1px solid #1a1a1a; padding: 50px 60px 30px; text-align: center; }
+        footer { background: #050505; border-top: 1px solid #1a1a1a; padding: 50px 0 30px; text-align: center; }
         .footer-logo { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; }
         .footer-logo .logo-circle { width: 48px; height: 48px; }
         .footer-logo .logo-circle svg { width: 32px; height: 32px; }
@@ -307,19 +310,29 @@
         footer p { color: #555; font-size: 13px; }
 
         @media (max-width: 1100px) {
-            .hero { flex-direction: column; padding: 30px; }
-            .hero-left h1 { font-size: 40px; }
+            .hero { flex-direction: column; padding: 30px 0; }
+            .hero-left h1 { font-size: 36px; }
             .laptop { width: 100%; }
-            nav { padding: 20px 30px; flex-wrap: wrap; gap: 15px; }
+            nav { padding: 20px 0; flex-wrap: wrap; gap: 15px; }
             .nav-links { display: none; }
-            .features-bar { margin: 30px; }
+            .features-bar { margin: 30px 0; }
             .features-inner { flex-direction: column; }
             .feature-divider { display: none; }
-            .services-section, .portfolio-section, .testimonials-section, .cta-section { padding: 60px 30px; }
-            .section-title h2 { font-size: 32px; }
+            .services-section, .portfolio-section, .testimonials-section, .cta-section { padding: 60px 0; }
+            .section-title h2 { font-size: 28px; }
             .whatsapp-float { width: 55px; height: 55px; bottom: 20px; right: 20px; }
             .whatsapp-float svg { width: 28px; height: 28px; }
             .whatsapp-tooltip { display: none; }
+            .site-container { padding: 0 15px; }
+        }
+        @media (max-width: 768px) {
+            .hero-left h1 { font-size: 28px; }
+            .section-title h2 { font-size: 24px; }
+            .cta-section h2 { font-size: 28px; }
+            .btn-gold, .btn-outline { padding: 12px 20px; font-size: 12px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
         }
     </style>
 <base target="_blank">
@@ -327,6 +340,7 @@
 <body>
     <div class="bg-glow-1"></div>
     <div class="bg-glow-2"></div>
+    <div class="site-container">
 
     <!-- Navbar com Logo Oficial Melhorado -->
     <nav>
@@ -887,6 +901,7 @@
         <p>© 2026 Impulse Marketing Digital. Todos os direitos reservados.</p>
     </footer>
 
+    </div>
     <!-- WhatsApp Flutuante -->
     <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento" target="_blank" class="whatsapp-float" aria-label="Falar no WhatsApp">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
